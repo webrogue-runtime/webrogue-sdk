@@ -1,0 +1,9 @@
+prefix=${pcfiledir}/../..
+includedir=${prefix}/include
+libdir=${exec_prefix}/lib
+
+Name: GML
+Description: OpenGL Mathematics (GLM)
+Version: 1.2
+Libs: -L${libdir} -lglm
+Cflags: -I${includedir}

@@ -1,4 +1,4 @@
-all: build_glfw_vulkan build_cpu_rendering build_glfw_glxgears_gles build_raylib build_stk build_empty build_sdl_dev build_gtk build_sdl_woodeneye build_uzdoom build_webgpu
+all: build_supertux build_glfw_vulkan build_cpu_rendering build_glfw_glxgears_gles build_raylib build_stk build_empty build_sdl_dev build_gtk build_sdl_woodeneye build_uzdoom build_webgpu
 
 CURRENT_DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 
@@ -36,6 +36,9 @@ build_uzdoom:
 build_webgpu:
 	$(MAKE) -C webgpu -f docker.Makefile
 
+build_supertux:
+	$(MAKE) -C supertux -f docker.Makefile
+
 clean:
 	$(MAKE) -C cpu_rendering clean -f docker.Makefile
 	$(MAKE) -C glfw_glxgears_gles clean -f docker.Makefile
@@ -46,5 +49,5 @@ clean:
 	$(MAKE) -C sdl_dev clean -f docker.Makefile
 	$(MAKE) -C sdl_woodeneye clean -f docker.Makefile
 	$(MAKE) -C stk clean -f docker.Makefile
-	$(MAKE) -C build_webgpu clean -f docker.Makefile
-	rm -f **/*.wrapp
+	$(MAKE) -C webgpu clean -f docker.Makefile
+	$(MAKE) -C supertux clean -f docker.Makefile

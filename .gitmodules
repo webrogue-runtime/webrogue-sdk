@@ -109,3 +109,18 @@
 [submodule "libraries/wasi-webgpu-headers"]
 	path = libraries/wasi-webgpu-headers
 	url = https://github.com/wasi-gfx/wasi-webgpu-headers.git
+[submodule "examples/supertux"]
+	path = examples/supertux/supertux
+	url = https://github.com/webrogue-runtime/supertux.git
+[submodule "libraries/physfs"]
+	path = libraries/physfs
+	url = https://github.com/webrogue-runtime/physfs.git
+[submodule "libraries/fmt"]
+	path = libraries/fmt
+	url = https://github.com/fmtlib/fmt.git
+[submodule "libraries/glm"]
+	path = libraries/glm
+	url = https://github.com/g-truc/glm.git
+[submodule "libraries/SDL_image"]
+	path = libraries/SDL3_image
+	url = https://github.com/libsdl-org/SDL_image.git

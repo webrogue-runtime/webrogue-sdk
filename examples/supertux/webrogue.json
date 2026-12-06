@@ -1,0 +1,43 @@
+{
+    "name": "stk",
+    "id": "org.supertux.supertux",
+    "version": "1.0.1",
+    "main": "supertux/build/supertux2",
+    "env": {
+        "HOME": "/persistent",
+        "PATH": "/bin",
+        "SUPERTUX2_DATA_DIR": "/data",
+        "SUPERTUX2_USER_DIR": "/persistent"
+    },
+    "graphics_api": {
+        "software": "required"
+    },
+    "args": [
+        "supertux2.wasm"
+    ],
+    "filesystem": {
+        "resources": [
+            {
+                "real_path": "bin_stub",
+                "mapped_path": "/bin/supertux2.wasm"
+            },
+            {
+                "real_path": "supertux/data",
+                "mapped_path": "/data"
+            }
+        ],
+        "persistent": [
+            {
+                "mapped_path": "/persistent",
+                "name": "persistent"
+            }
+        ]
+    },
+    "icons": {
+        "light": {
+            "path": "supertux/data/images/creatures/tux/small/stand-0.png",
+            "inset": 0,
+            "background": "#ffffff"
+        }
+    }
+}

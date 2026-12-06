@@ -1,0 +1,1 @@
+This file is used to trick PhysFS into thinking that executable's path is /bin/supertux2.wasm. There it no such thing as executable's path (in fact there is, it's just out of guest's reach), but PhysFS excepts one and fails to work without it.

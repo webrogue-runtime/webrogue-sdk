@@ -1,4 +1,4 @@
-all: build_libvpx build_volk_in_loaders_cloth copy_pkgconfig copy_gl copy_glad copy_gles2 copy_gles3 copy_egl copy_khr build_libwr4c build_glfw build_vulkan_headers build_jpeg build_png build_zlib build_libsamplerate build_vorbis build_ogg build_freetype build_harfbuzz build_SDL2 build_SDL3 build_SDL2_ttf build_SDL3_ttf build_angle build_mbedtls build_libffi build_cairo build_pango build_gtk build_glib build_fontconfig build_expat build_libxml2 build_gdk-pixbuf build_shaderc build_webgpu # build_curl
+all: build_glm build_physfs build_fmt build_libvpx build_volk_in_loaders_cloth copy_pkgconfig copy_gl copy_glad copy_gles2 copy_gles3 copy_egl copy_khr build_libwr4c build_glfw build_vulkan_headers build_jpeg build_png build_zlib build_libsamplerate build_vorbis build_ogg build_freetype build_harfbuzz build_SDL2 build_SDL3 build_SDL2_ttf build_SDL3_ttf build_SDL3_image build_angle build_mbedtls build_libffi build_cairo build_pango build_gtk build_glib build_fontconfig build_expat build_libxml2 build_gdk-pixbuf build_shaderc build_webgpu # build_curl
 CURRENT_DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 SDK_DIR:=$(shell dirname $(CURRENT_DIR))
 FINAL_DEST_DIR=$(SDK_DIR)/opt/$(TOOLCHAIN)
@@ -89,6 +89,12 @@ build_SDL3_ttf: build_SDL3 build_freetype
 	cmake --install $(BUILD_DIR)/SDL3_ttf --prefix $(DEST_DIR)
 	python3 cached_dist_copy.py $(DEST_DIR) $(FINAL_DEST_DIR)
 
+build_SDL3_image: build_SDL3
+	cmake -S SDL3_image -B $(BUILD_DIR)/SDL3_image $(CMAKE_FLAGS) -DBUILD_SHARED_LIBS=OFF -DCMAKE_POSITION_INDEPENDENT_CODE=OFF -DSDLIMAGE_INSTALL=ON -DSDLIMAGE_DEPS_SHARED=OFF -DSDL3_DIR=$(FINAL_DEST_DIR)/lib/cmake/SDL3
+	cmake --build $(BUILD_DIR)/SDL3_image --target=SDL3_image-static
+	cmake --install $(BUILD_DIR)/SDL3_image --prefix $(DEST_DIR)
+	python3 cached_dist_copy.py $(DEST_DIR) $(FINAL_DEST_DIR)
+
 build_glfw: build_libwr4c
 	cmake -S glfw -B $(BUILD_DIR)/glfw $(CMAKE_FLAGS) -DGLFW_BUILD_EXAMPLES=ON -DGLFW_BUILD_WEBROGUE=ON
 	cmake --build $(BUILD_DIR)/glfw --target=glfw
@@ -143,6 +149,12 @@ build_ogg:
 build_freetype: build_zlib build_png
 	cd freetype && cmake -S . -B $(BUILD_DIR)/freetype $(CMAKE_FLAGS) -DCMAKE_INSTALL_PREFIX=$(DEST_DIR) -DBUILD_SHARED_LIBS=OFF -DFT_REQUIRE_PNG=ON -DFT_REQUIRE_ZLIB=ON -DPNG_LIBRARY=$(FINAL_DEST_DIR)/lib/libpng.a -DPNG_PNG_INCLUDE_DIR=$(FINAL_DEST_DIR)/include/libpng16 -DZLIB_LIBRARY=$(FINAL_DEST_DIR)/lib/libzlib.a -DZLIB_INCLUDE_DIR=$(FINAL_DEST_DIR)/include -DDISABLE_FORCE_DEBUG_POSTFIX=ON -DFT_DYNAMIC_HARFBUZZ=OFF
 	cmake --build $(BUILD_DIR)/freetype --target=install
+	# FreeType's exported CMake config records the absolute build-time paths of its
+	# dependencies. Replace them with paths relative to the imported package so the
+	# config works when the sysroot is copied into the SDK package.
+	for f in $(DEST_DIR)/lib/cmake/freetype/*.cmake; do \
+		sed -i 's@$(FINAL_DEST_DIR)/lib/@$${_IMPORT_PREFIX}/lib/@g' $$f; \
+	done
 	python3 cached_dist_copy.py $(DEST_DIR) $(FINAL_DEST_DIR)
 
 build_harfbuzz: build_freetype build_glib
@@ -400,6 +412,24 @@ $(BUILD_DIR)/libwebgpu/libwebgpu.a: wasi-webgpu-headers/webgpu.c wasi-webgpu-hea
 	/wasi-sdk/bin/wasm32-wasip3-clang -pthread -mllvm -wasm-enable-sjlj -mllvm -wasm-use-legacy-eh=false -c wasi-webgpu-headers/async_futures.c -o $(BUILD_DIR)/libwebgpu/async_futures.o
 	/wasi-sdk/bin/wasm32-wasip3-clang -pthread -mllvm -wasm-enable-sjlj -mllvm -wasm-use-legacy-eh=false -c wasi-webgpu-headers/imports.c -o $(BUILD_DIR)/libwebgpu/imports.o
 	/wasi-sdk/bin/llvm-ar qcs $(BUILD_DIR)/libwebgpu/libwebgpu.a $(BUILD_DIR)/libwebgpu/webgpu.o $(BUILD_DIR)/libwebgpu/async_futures.o wasi-webgpu-headers/imports_component_type.o $(BUILD_DIR)/libwebgpu/imports.o
+
+build_physfs:
+	cd physfs && cmake -S . -B $(BUILD_DIR)/physfs $(CMAKE_FLAGS) -DCMAKE_INSTALL_PREFIX=$(DEST_DIR) -DPHYSFS_BUILD_SHARED=OFF -DPHYSFS_BUILD_TEST=OFF
+	cmake --build $(BUILD_DIR)/physfs --target=physfs-static
+	cmake --install $(BUILD_DIR)/physfs --prefix $(DEST_DIR)
+	python3 cached_dist_copy.py $(DEST_DIR) $(FINAL_DEST_DIR)
+
+build_fmt:
+	cd fmt && cmake -S . -B $(BUILD_DIR)/fmt $(CMAKE_FLAGS) -DCMAKE_INSTALL_PREFIX=$(DEST_DIR) -DFMT_INSTALL=ON -DBUILD_SHARED_LIBS=OFF -DFMT_DEBUG_POSTFIX=""
+	cmake --build $(BUILD_DIR)/fmt --target=fmt --target=fmt-c
+	cmake --install $(BUILD_DIR)/fmt --prefix $(DEST_DIR)
+	python3 cached_dist_copy.py $(DEST_DIR) $(FINAL_DEST_DIR)
+
+build_glm:
+	cd glm && cmake -S . -B $(BUILD_DIR)/glm $(CMAKE_FLAGS) -DCMAKE_INSTALL_PREFIX=$(DEST_DIR) -DBUILD_SHARED_LIBS=OFF -DGLM_BUILD_INSTALL=ON
+	cmake --build $(BUILD_DIR)/glm --target=glm
+	cmake --install $(BUILD_DIR)/glm --prefix $(DEST_DIR)
+	python3 cached_dist_copy.py $(DEST_DIR) $(FINAL_DEST_DIR)
 
 clean_mbedtls:
 	rm -rf mbedtls
