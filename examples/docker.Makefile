@@ -1,11 +1,8 @@
-all: build_supertux build_glfw_vulkan build_cpu_rendering build_glfw_glxgears_gles build_raylib build_stk build_empty build_sdl_dev build_gtk build_sdl_woodeneye build_uzdoom build_webgpu
+all: build_supertux build_glfw_vulkan build_cpu_rendering build_glfw_glxgears_gles build_raylib build_stk build_sdl_dev build_gtk build_sdl_woodeneye build_uzdoom build_webgpu
 
 CURRENT_DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 
 # apps
-build_empty:
-	$(MAKE) -C empty -f docker.Makefile
-
 build_glfw_glxgears_gles:
 	$(MAKE) -C glfw_glxgears_gles -f docker.Makefile
 
