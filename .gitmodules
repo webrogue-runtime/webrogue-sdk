@@ -109,7 +109,7 @@
 [submodule "libraries/wasi-webgpu-headers"]
 	path = libraries/wasi-webgpu-headers
 	url = https://github.com/wasi-gfx/wasi-webgpu-headers.git
-[submodule "examples/supertux"]
+[submodule "examples/supertux/supertux"]
 	path = examples/supertux/supertux
 	url = https://github.com/webrogue-runtime/supertux.git
 [submodule "libraries/physfs"]
