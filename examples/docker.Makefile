@@ -1,4 +1,4 @@
-all: build_supertux build_glfw_vulkan build_cpu_rendering build_glfw_glxgears_gles build_raylib build_stk build_sdl_dev build_gtk build_sdl_woodeneye build_uzdoom build_webgpu
+all: build_llama build_supertux build_glfw_vulkan build_cpu_rendering build_glfw_glxgears_gles build_raylib build_stk build_sdl_dev build_gtk build_sdl_woodeneye build_uzdoom build_webgpu
 
 CURRENT_DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 
@@ -35,6 +35,9 @@ build_webgpu:
 
 build_supertux:
 	$(MAKE) -C supertux -f docker.Makefile
+
+build_llama:
+	$(MAKE) -C llama -f docker.Makefile
 
 clean:
 	$(MAKE) -C cpu_rendering clean -f docker.Makefile

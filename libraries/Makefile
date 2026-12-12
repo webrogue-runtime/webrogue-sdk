@@ -1,4 +1,4 @@
-all: build_glm build_physfs build_fmt build_libvpx build_volk_in_loaders_cloth copy_pkgconfig copy_gl copy_glad copy_gles2 copy_gles3 copy_egl copy_khr build_libwr4c build_glfw build_vulkan_headers build_jpeg build_png build_zlib build_libsamplerate build_vorbis build_ogg build_freetype build_harfbuzz build_SDL2 build_SDL3 build_SDL2_ttf build_SDL3_ttf build_SDL3_image build_angle build_mbedtls build_libffi build_cairo build_pango build_gtk build_glib build_fontconfig build_expat build_libxml2 build_gdk-pixbuf build_shaderc build_webgpu # build_curl
+all: build_glm build_physfs build_fmt build_libvpx build_volk_in_loaders_cloth copy_pkgconfig copy_gl copy_glad copy_gles2 copy_gles3 copy_egl copy_khr build_libwr4c build_glfw build_vulkan_headers build_jpeg build_png build_zlib build_libsamplerate build_vorbis build_ogg build_freetype build_harfbuzz build_SDL2 build_SDL3 build_SDL2_ttf build_SDL3_ttf build_SDL3_image build_angle build_mbedtls build_libffi build_cairo build_pango build_gtk build_glib build_fontconfig build_expat build_libxml2 build_gdk-pixbuf build_shaderc build_webgpu build_dawn_wasi_webgpu_cpp # build_curl 
 CURRENT_DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 SDK_DIR:=$(shell dirname $(CURRENT_DIR))
 FINAL_DEST_DIR=$(SDK_DIR)/opt/$(TOOLCHAIN)
@@ -429,6 +429,13 @@ build_glm:
 	cd glm && cmake -S . -B $(BUILD_DIR)/glm $(CMAKE_FLAGS) -DCMAKE_INSTALL_PREFIX=$(DEST_DIR) -DBUILD_SHARED_LIBS=OFF -DGLM_BUILD_INSTALL=ON
 	cmake --build $(BUILD_DIR)/glm --target=glm
 	cmake --install $(BUILD_DIR)/glm --prefix $(DEST_DIR)
+	python3 cached_dist_copy.py $(DEST_DIR) $(FINAL_DEST_DIR)
+
+build_dawn_wasi_webgpu_cpp:
+	cd dawn_wasi_webgpu_cpp && cmake -S . -B $(BUILD_DIR)/dawn_wasi_webgpu_cpp $(CMAKE_FLAGS) -DCMAKE_INSTALL_PREFIX=$(DEST_DIR) -DFETCHCONTENT_SOURCE_DIR_WASI_WEBGPU_HEADERS=$(CURRENT_DIR)/wasi-webgpu-headers
+	cmake --install $(BUILD_DIR)/dawn_wasi_webgpu_cpp --prefix $(DEST_DIR)
+	mkdir -p $(DEST_DIR)/include/webgpu
+	cp $(DEST_DIR)/include/webgpu_cpp.h $(DEST_DIR)/include/webgpu_cpp_chained_struct.h $(DEST_DIR)/include/webgpu_enum_class_bitmasks.h $(DEST_DIR)/include/webgpu
 	python3 cached_dist_copy.py $(DEST_DIR) $(FINAL_DEST_DIR)
 
 clean_mbedtls:

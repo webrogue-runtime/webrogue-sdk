@@ -4,7 +4,6 @@
     "version": "0.1.0",
     "main": "build/main",
     "graphics_api": {
-        "vulkan": "disabled",
-        "software": "disabled"
+        "webgpu": "required"
     }
 }

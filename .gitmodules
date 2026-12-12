@@ -124,3 +124,9 @@
 [submodule "libraries/SDL3_image"]
 	path = libraries/SDL3_image
 	url = https://github.com/libsdl-org/SDL_image.git
+[submodule "examples/llama/llama.cpp"]
+	path = examples/llama/llama.cpp
+	url = https://github.com/ggml-org/llama.cpp.git
+[submodule "libraries/dawn_wasi_webgpu_cpp"]
+	path = libraries/dawn_wasi_webgpu_cpp
+	url = https://github.com/webrogue-runtime/dawn_wasi_webgpu_cpp.git

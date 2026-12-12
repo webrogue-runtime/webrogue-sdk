@@ -1,0 +1,22 @@
+{
+    "name": "llama.cpp simple-chat SDL3",
+    "id": "io.github.webrogue-runtime.HeadlessWebGPUExample",
+    "version": "0.2.0",
+    "main": "build/main",
+    "graphics_api": {
+        "webgpu": "required",
+        "software": "required"
+    },
+    "filesystem": {
+        "resources": [
+            {
+                "real_path": "smollm-135m-instruct-add-basics-q8_0.gguf",
+                "mapped_path": "/data/smollm-135m-instruct-add-basics-q8_0.gguf"
+            },
+            {
+                "real_path": "freefont-20120503/FreeSans.ttf",
+                "mapped_path": "/app/FreeSans.ttf"
+            }
+        ]
+    }
+}
